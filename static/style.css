@@ -1,0 +1,257 @@
+:root {
+  --paper: #e8edf1;
+  --panel: #ffffff;
+  --ink: #17212b;
+  --ink-soft: #55626f;
+  --line: #cdd6de;
+  --field: #f5f8fa;
+
+  --ask: #0f6b66;        /* teal rail for the question tool */
+  --ask-dark: #0a504c;
+  --summarize: #b5541c;  /* rust rail for the email tool */
+  --summarize-dark: #8f4115;
+
+  --radius: 6px;
+  --font: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12181e;
+    --panel: #1b242d;
+    --ink: #e8eef3;
+    --ink-soft: #9aa8b5;
+    --line: #2f3c48;
+    --field: #141b22;
+
+    --ask: #3fb8b0;
+    --ask-dark: #2f9992;
+    --summarize: #e58a52;
+    --summarize-dark: #c9703a;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 2.5rem 1.25rem 4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* ---------- Page layout ---------- */
+
+body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.Main-heading {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 860px) {
+  body {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    padding-top: 4rem;
+  }
+
+  .Main-heading {
+    grid-column: 1 / -1;
+    margin-bottom: 1rem;
+  }
+}
+
+/* ---------- Tool panels ---------- */
+
+.container {
+  --accent: var(--ask);
+  --accent-dark: var(--ask-dark);
+
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.5rem 1.75rem;
+}
+
+/* The rail colour tells the two tools apart */
+.container:nth-of-type(2) {
+  --accent: var(--summarize);
+  --accent-dark: var(--summarize-dark);
+}
+
+.container h2 {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Forms ---------- */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+}
+
+textarea {
+  min-height: 10rem;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.8;
+}
+
+input[type="text"]:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+button {
+  align-self: flex-start;
+  padding: 0.7rem 1.4rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  button {
+    color: #0b1116;
+  }
+}
+
+button:hover {
+  background: var(--accent-dark);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Question field and button sit on one row on wider screens */
+@media (min-width: 520px) {
+  #askform {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  #askform button {
+    align-self: auto;
+  }
+}
+
+/* ---------- Loading + results ---------- */
+
+#Ask-loading,
+#summary-loading {
+  margin: 1rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* Dots pulse while the request is running */
+#Ask-loading::after,
+#summary-loading::after {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50%      { opacity: 1;    transform: scale(1.1); }
+}
+
+#answer,
+#summary {
+  margin: 1.25rem 0 0;
+  white-space: pre-wrap;        /* keeps line breaks from the response */
+  overflow-wrap: anywhere;
+  max-width: 68ch;
+}
+
+/* Only show the result block once it has text */
+#answer:not(:empty),
+#summary:not(:empty) {
+  padding: 1rem 1.1rem;
+  background: var(--field);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+#answer:empty,
+#summary:empty {
+  display: none;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  #Ask-loading::after,
+  #summary-loading::after {
+    animation: none;
+  }
+
+  button {
+    transition: none;
+  }
+}

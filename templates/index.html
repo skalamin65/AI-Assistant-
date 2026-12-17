@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+    <title>AI personal Assistant</title>
+</head>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<body>
+    <h1 class="Main-heading">AI personal Assistant</h1>
+
+    <div class="container">
+        <h2>Ask anything</h2>
+        <form id="askform">
+            <input type="text" name="question" placeholder="ask anything" required>
+            <button type="submit">Ask</button>
+        </form>
+        <p id="Ask-loading" style="display: none;">processing...</p>
+        <p id="answer"></p>
+    </div>
+
+    <div class="container">
+        <h2>Ask anything</h2>
+        <form id="emailform">
+            <textarea type="text" name="email" placeholder="paste your email here.." required></textarea>
+            <button type="submit">summarize</button>
+        </form>
+        <p id="summary-loading" style="display: none;">processing...</p>
+        <p id="summary"></p>
+    </div>
+</body>
+</html>
